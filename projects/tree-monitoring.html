@@ -2,43 +2,151 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Tree Monitoring</title>
+    <title>Vanaraksha</title>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body style="padding: 30px 60px;">
 
     <a href="../index.html">← Back to Home</a>
 
-    <h1>Tree Plantation Monitoring (Project under Internship)</h1>
+    <h1>Vanaraksha</h1>
+    <h3>AI-Driven Plantation Monitoring & Theft Alert Platform</h3>
+    <p>Project under Internship</p>
 
     <p>
-        An AI-based project exploring computer vision
-        for monitoring and analysing tree plantations.
+        Vanaraksha is an AI-driven platform that explores the use of
+        computer vision and geospatial technology to monitor and protect
+        tree plantations. It aims to track individual trees, analyse
+        changes in plantation areas, and identify potential tree loss
+        using satellite and drone imagery.
     </p>
 
     <hr>
 
     <h3>The Problem</h3>
     <p>
-        Monitoring plantation areas manually can be challenging.
-        This project explores how computer vision can help
-        identify and monitor trees using imagery.
+        Plantation drives are often documented at the time of planting,
+        but monitoring the survival and growth of trees afterward is
+        challenging. Institutions may have records of how many saplings
+        were planted, but lack a reliable way to track their locations
+        and monitor their condition over time.
+    </p>
+    <p>
+        Manually inspecting large plantation areas requires considerable
+        time and effort. Vanaraksha aims to address this by maintaining
+        GPS-based tree records and using imagery to identify changes
+        across monitoring cycles.
     </p>
 
-    <h3>Approach</h3>
+    <h3>Project Overview</h3>
+    <p>
+        The platform consists of two independent systems connected
+        through a shared geospatial database.
+    </p>
+
+    <h4>Plantation Management System</h4>
+    <p>
+        Allows institutions to register plantation areas, manage plots,
+        maintain individual tree records, and view plantation data
+        through interactive maps. Each tree is associated with GPS
+        coordinates.
+    </p>
+
+    <h4>AI Monitoring System</h4>
+    <p>
+        Analyses satellite or drone imagery to detect tree crowns and
+        compare them with previously recorded plantation data. This
+        helps identify missing trees, shrinking canopy areas, and
+        other changes.
+    </p>
+
+    <h3>Computer Vision Approach</h3>
+    <p>
+        The project explores YOLOv11-seg, an instance segmentation
+        model, to detect individual tree crowns and generate
+        segmentation masks around them.
+    </p>
+    <p>
+        Unlike object detection, which identifies objects using
+        bounding boxes, instance segmentation provides detailed
+        outlines of tree crowns. This allows the system to compare
+        canopy areas across different monitoring cycles.
+    </p>
+    <p>
+        The proposed training approach uses transfer learning with
+        COCO-pretrained weights, fine-tuned on the OAM-TCD tree crown
+        dataset.
+    </p>
+
+    <h3>AI Monitoring Pipeline</h3>
+    <ol>
+        <li><b>Image Acquisition:</b> Obtain satellite or drone imagery with geographic metadata.</li>
+        <li><b>Image Tiling:</b> Divide large images into smaller 640 × 640 pixel tiles with overlapping regions.</li>
+        <li><b>Tree Detection:</b> Run YOLOv11-seg to detect tree crowns and generate segmentation masks.</li>
+        <li><b>Detection Stitching:</b> Combine detections and remove duplicates using Non-Maximum Suppression (NMS).</li>
+        <li><b>Georeferencing:</b> Convert image detections into geographic coordinates using geospatial transformations.</li>
+        <li><b>Change Detection:</b> Compare new detections with existing tree records and canopy measurements.</li>
+    </ol>
+
+    <h3>Tree Monitoring & Change Detection</h3>
+    <p>
+        The system uses a rule-based approach to interpret changes
+        between monitoring cycles. Each new detection is compared
+        with existing tree records using nearest-neighbour spatial
+        matching.
+    </p>
     <ul>
-        <li>Exploring object detection and segmentation.</li>
-        <li>Working with YOLO-based computer vision models.</li>
-        <li>Investigating satellite imagery and geospatial data.</li>
+        <li><b>Healthy:</b> Canopy remains stable or grows.</li>
+        <li><b>Shrinking:</b> A significant reduction in canopy area is observed.</li>
+        <li><b>Missing:</b> A previously registered tree is not detected across consecutive monitoring cycles.</li>
+        <li><b>Needs Review:</b> A low-confidence detection requires verification.</li>
+    </ul>
+
+    <h3>Geospatial Architecture</h3>
+    <p>
+        PostgreSQL and PostGIS manage plantation plots, tree locations,
+        imagery records, monitoring baselines, and alerts. The
+        application and AI monitoring pipeline communicate through
+        this shared database while operating independently.
+    </p>
+
+    <h3>Location Privacy & Security</h3>
+    <ul>
+        <li>Exact GPS coordinates are accessible only to verified owners.</li>
+        <li>Offset coordinates are used for public-facing views.</li>
+        <li>Access to exact locations is recorded through audit logs.</li>
     </ul>
 
     <h3>Technologies</h3>
     <ul>
         <li>Python</li>
-        <li>YOLO</li>
-        <li>Computer Vision</li>
+        <li>YOLOv11-seg</li>
+        <li>OpenCV</li>
+        <li>OAM-TCD</li>
         <li>Google Colab</li>
+        <li>FastAPI</li>
+        <li>Leaflet</li>
+        <li>PostgreSQL & PostGIS</li>
+        <li>Firebase JWT</li>
+        <li>Supabase</li>
     </ul>
+
+    <h3>Future Scope</h3>
+    <ul>
+        <li>Weather data integration for drought-risk assessment.</li>
+        <li>Soil analysis and IoT-based monitoring.</li>
+        <li>Predictive analysis using historical tree data.</li>
+        <li>Expansion to larger plantation programmes.</li>
+    </ul>
+
+    <hr>
+
+    <p>
+        Vanaraksha explores how AI and geospatial technology can
+        turn plantation drives into continuously monitored and
+        measurable environmental assets.
+    </p>
 
 </body>
 </html>

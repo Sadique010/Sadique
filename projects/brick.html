@@ -1,85 +1,294 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Brick</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brick</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--ink:#151822;--card:#fff;--dot:#d5dbea;--red:#d92f23;--yellow:#ffcb1f;--blue:#1657d9;--green:#007a52;--plum:#7b3bb5}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#11131a;--ink:#f3f4f8;--card:#1c202b;--dot:#2a3040}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 1.1rem/1.65 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle,var(--dot) 7px,transparent 8px) 0 0/34px 34px var(--bg)}
+main{max-width:1040px;margin:auto;padding:24px 20px 90px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+h4{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin:110px 0 30px}
+hr{display:none}
+
+.back{display:inline-block;background:var(--card);padding:10px 18px;border-radius:10px;font-weight:800;box-shadow:0 5px 0 var(--ink);border:2px solid var(--ink)}
+.back:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+
+/* The title is built from real bricks */
+.hero{margin-top:36px}
+#word{display:grid;grid-template-columns:repeat(29,1fr);gap:2px;padding-top:8px}
+#word i{aspect-ratio:1;border-radius:18%;background:var(--c);position:relative;box-shadow:inset 0 -3px 0 #0004;animation:drop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d);transition:translate .5s,rotate .5s}
+#word i::after{content:"";position:absolute;inset:18% 18% 24%;border-radius:50%;background:var(--c);box-shadow:0 2px 2px #0005,inset 0 2px 1px #fff6}
+#word i.off{translate:var(--x) var(--y);rotate:var(--r)}
+@keyframes drop{from{opacity:0;transform:translateY(-240px)}}
+.intro{background:var(--card);border-radius:28px;padding:clamp(24px,5vw,48px);margin-top:40px;font-size:clamp(1.3rem,2.8vw,1.85rem);line-height:1.45;box-shadow:0 12px 0 var(--red)}
+
+.idea{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.idea p{background:var(--card);border-radius:22px;padding:30px}
+
+/* Tools stack on each other as you scroll */
+.tool{position:sticky;top:calc(20px + var(--n)*16px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:390px;padding:clamp(24px,5vw,52px);margin-bottom:40px;border-radius:32px;background:var(--c);color:var(--t,#fff);box-shadow:0 -10px 30px -12px #0006,inset 0 -10px 0 #0003}
+.tool b{display:block;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}
+.play{background:#fff;color:#151822;border-radius:22px;min-height:260px;padding:24px;display:grid;place-content:center;gap:14px;justify-items:center}
+.task{width:230px;height:44px;border-radius:12px;background:#eef0f6;display:flex;align-items:center;gap:12px;padding:0 12px}
+.task::before{content:"";width:22px;height:22px;border-radius:6px;border:3px solid var(--c)}
+.task::after{content:"";height:8px;width:var(--w);border-radius:4px;background:#b9c0d0}
+.task[aria-pressed=true]::before{background:var(--c)}
+.task[aria-pressed=true]::after{opacity:.35}
+svg{width:260px;max-width:100%;touch-action:none}
+line{stroke:var(--c);stroke-width:4}
+circle{fill:var(--c);cursor:grab;stroke:#fff;stroke-width:5}
+.days{display:grid;grid-template-columns:repeat(7,30px);gap:7px}
+.days button{height:30px;border-radius:8px;background:#e6e9f2;box-shadow:inset 0 -3px 0 #0002}
+.days button[aria-pressed=true]{background:var(--c)}
+.ring{width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--c) var(--p,0%),#e6e9f2 0);display:grid;place-content:center}
+.ring::before{content:"▶";width:136px;height:136px;border-radius:50%;background:#fff;display:grid;place-content:center;font-size:2.4rem;color:var(--c)}
+.ring.on::before{content:"❚❚"}
+
+.next{background:var(--yellow);color:#151822;border-radius:32px;padding:clamp(28px,6vw,64px);margin-top:110px}
+.next h4{margin:0 0 18px}
+.next p{font-size:1.45rem;max-width:34ch}
+
+ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;padding-top:14px}
+li a{position:relative;display:block;background:var(--c);color:#fff;font-size:1.6rem;font-weight:800;padding:34px 28px;border-radius:12px;box-shadow:0 9px 0 color-mix(in srgb,var(--c) 60%,#000);transition:translate .12s,box-shadow .12s}
+li a::before{content:"";position:absolute;left:28px;top:-12px;width:46px;height:12px;border-radius:6px 6px 0 0;background:var(--c);box-shadow:66px 0 var(--c),132px 0 var(--c)}
+li a:hover{translate:0 -4px}
+li a:active{translate:0 7px;box-shadow:0 2px 0 #0006}
+li:first-child{grid-column:1/-1}
+
+@media(max-width:700px){.idea,.tool,ul{grid-template-columns:1fr}.tool{position:static}#word{gap:1px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bar{position:fixed;left:0;top:0;width:100%;height:8px;z-index:20;transform-origin:left;transform:scaleX(0);background:repeating-linear-gradient(90deg,var(--red) 0 30px,var(--yellow) 30px 60px,var(--blue) 60px 90px,var(--green) 90px 120px)}
+body{animation:studs 8s linear infinite}
+@keyframes studs{to{background-position:34px 34px}}
+.belt{width:100vw;margin:80px 0 0 calc(50% - 50vw);height:44px;rotate:-2deg;background:repeating-linear-gradient(90deg,var(--red) 0 76px,transparent 76px 84px,var(--yellow) 84px 160px,transparent 160px 168px,var(--blue) 168px 244px,transparent 244px 252px);animation:belt 4s linear infinite}
+.belt.rev{rotate:2deg;animation-direction:reverse;margin-top:80px}
+@keyframes belt{to{background-position:252px 0}}
+html,body{overflow-x:clip}
+.rise{opacity:0;translate:0 70px;scale:.94}
+.rise.in{opacity:1;translate:0 0;scale:1}
+.rise{transition:opacity .7s,translate .8s cubic-bezier(.2,1.4,.4,1),scale .8s cubic-bezier(.2,1.4,.4,1)}
+.play{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px;rotate:1deg}}
+.bit{position:fixed;width:18px;height:11px;border-radius:3px;pointer-events:none;z-index:15}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;translate:none;scale:1}.bit{display:none}}
+
+/* Editorial system: alabaster, obsidian, one brick accent */
+:root{--bg:#f8f7f4;--ink:#0a0a0b;--card:#fffefc;--dot:#eae7e0;--line:#0a0a0b17;--accent:#b9341c;--red:#b9341c;--yellow:#e07a5f;--blue:#8f2815;--green:#cf5338;--plum:#5e1c10;--ease:cubic-bezier(.16,1,.3,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0b;--ink:#f8f7f4;--card:#141416;--dot:#1b1b1e;--line:#ffffff14;--accent:#e2583d}}
+body{line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h4{letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:28px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.back{min-height:44px;border:1px solid var(--line);box-shadow:none;font-weight:500}
+.intro,.idea p{border:1px solid var(--line);box-shadow:0 24px 48px -36px #0006;letter-spacing:-.01em}
+.intro{border-top:4px solid var(--accent)}
+.tool{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 -16px 40px -28px #0007;grid-template-columns:5fr 6fr}
+.tool:nth-child(even){background:#141416;color:#f8f7f4;border-color:#ffffff14}
+.tool b{letter-spacing:-.03em}
+.tool b::before{content:"";display:block;width:44px;height:14px;background:var(--accent);border-radius:3px;margin-bottom:22px}
+.play{--c:#b9341c!important;background:#f8f7f4;border:1px solid #0a0a0b14}
+.task,.days button{min-height:44px;cursor:pointer;transition:scale .25s var(--ease),background .25s var(--ease)}
+.task:hover,.days button:hover{scale:1.04}
+.task:active,.days button:active,.ring:active,.back:active,li a:active{scale:.98}
+.days{grid-template-columns:repeat(7,minmax(0,44px));gap:5px;width:100%;justify-content:center}
+.days button{height:44px}
+.next{background:#0a0a0b;color:#f8f7f4;border:1px solid #ffffff14}
+.belt{height:14px}
+ul{gap:0;grid-template-columns:1fr;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+li a{display:flex;justify-content:space-between;align-items:center;background:none;color:var(--ink);box-shadow:none;border-radius:0;padding:26px 8px;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.03em;transition:padding .5s var(--ease),background .3s,color .3s}
+li a::before{content:"↗";order:2;position:static;width:auto;height:auto;background:none;box-shadow:none}
+li a:hover{translate:none;background:var(--accent);color:#fff;padding-inline:28px}
+li a:active{translate:none;box-shadow:none}
+li:first-child a{color:var(--accent)}
+li:first-child a:hover{color:#fff}
+@media(max-width:700px){.tool{grid-template-columns:1fr;padding:18px}.play{padding:10px}}
+
+/* Block-by-block refinement */
+main{padding-inline:clamp(16px,4vw,32px)}
+/* back */
+.back{display:inline-flex;align-items:center;border-radius:99px;padding:0 20px;font-size:.95rem;transition:background .3s,color .3s,scale .25s var(--ease)}
+.back:hover{background:var(--ink);color:var(--bg)}
+/* title: mounted on a framed plate */
+.hero{margin-top:24px}
+#word{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,5vw,56px) clamp(12px,4vw,44px);gap:clamp(1px,.4vw,4px)}
+/* intro */
+.intro{margin-top:16px;border-top-width:1px;border-radius:24px;border-left:6px solid var(--accent);text-wrap:pretty}
+/* headings */
+h4{margin:128px 0 36px;font-size:clamp(2.6rem,7vw,5rem);text-wrap:balance}
+/* idea: lead and follow */
+.idea{grid-template-columns:7fr 5fr;gap:0;border-block:1px solid var(--line)}
+.idea p{background:none;border:0;box-shadow:none;border-radius:0;padding:36px 36px 36px 0;text-wrap:pretty}
+.idea p:first-child{font-size:1.55rem;line-height:1.5;border-right:1px solid var(--line)}
+.idea p+p{padding-left:36px;align-self:end;opacity:.78}
+/* tools */
+.tool{border-radius:28px;min-height:420px;gap:clamp(20px,5vw,56px)}
+.tool p+p{font-size:1.18rem;opacity:.75;max-width:32ch}
+.play{border-radius:18px;min-height:280px}
+.task{border:1px solid #0a0a0b14;background:#fffefc}
+/* belts: quiet divider of bricks */
+.belt,.belt.rev{width:100%;margin:96px 0 0;rotate:0deg;height:8px;opacity:.6}
+/* what's next */
+.next{position:relative;overflow:hidden;margin-top:48px}
+.next h4{border:0;padding:0;margin-bottom:28px}
+.next p{font-size:clamp(1.4rem,3vw,2rem);line-height:1.45;max-width:30ch;position:relative}
+.next::after{content:"";position:absolute;right:-30px;bottom:-20px;width:240px;height:150px;background:radial-gradient(circle,var(--accent) 22px,transparent 23px) 0 0/60px 50px;opacity:.55}
+/* links */
+li a{min-height:88px}
+li a::before{transition:rotate .5s var(--ease)}
+li a:hover::before{rotate:45deg;translate:0}
+@media(prefers-color-scheme:dark){:root{--red:#e2583d;--yellow:#f09a80;--blue:#c84a30;--green:#ee765a;--plum:#a93b26}}
+@media(max-width:700px){.idea{grid-template-columns:1fr}.idea p:first-child{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.idea p+p{padding-left:0}h4{margin-top:88px}.next::after{display:none}}
+</style>
 </head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<main>
+<a class="back" href="../index.html">← Back to Home</a>
 
-<body style="padding: 30px 60px;">
+<header class="hero">
+    <h1 id="word" aria-label="Brick"></h1>
+    <p class="intro">Brick is a productivity ecosystem I started building with school students in mind, particularly those studying in Classes 1 to 7. It brings together a set of simple tools to help students manage their schoolwork, take notes, build habits, and focus on their studies.</p>
+</header>
+<hr>
 
-    <a href="../index.html">← Back to Home</a>
+<div class="belt" aria-hidden="true"></div>
 
-    <h1>Brick</h1>
+<h4>The Idea</h4>
+<div class="idea">
+    <p>I wanted to build something that could help students stay organised without making things complicated. From keeping track of homework to developing a daily study routine, there are many small things students have to manage.</p>
+    <p>Brick is my attempt at bringing these things together in one place, with each tool focusing on a particular part of a student's daily routine.</p>
+</div>
 
-    <p>
-        Brick is a productivity ecosystem I started building with
-        school students in mind, particularly those studying in
-        Classes 1 to 7. It brings together a set of simple tools
-        to help students manage their schoolwork, take notes,
-        build habits, and focus on their studies.
-    </p>
+<h4>What's Inside</h4>
+<div>
+    <div class="tool" style="--n:0;--c:var(--red)">
+        <div><p><b>Brickday</b></p><p>A task management tool to keep track of homework, assignments, and everyday tasks.</p></div>
+        <div class="play">
+            <button class="task" style="--w:120px" aria-pressed="true" aria-label="Sample task 1"></button>
+            <button class="task" style="--w:150px" aria-pressed="false" aria-label="Sample task 2"></button>
+            <button class="task" style="--w:90px" aria-pressed="false" aria-label="Sample task 3"></button>
+        </div>
+    </div>
+    <div class="tool" style="--n:1;--c:var(--blue)">
+        <div><p><b>Brick Notes</b></p><p>A connected note-taking application where students can create, organise, and link their notes.</p></div>
+        <div class="play"><svg viewBox="0 0 260 200" aria-hidden="true"><line/><line/><line/><circle cx="50" cy="50" r="24"/><circle cx="210" cy="70" r="20"/><circle cx="120" cy="155" r="28"/></svg></div>
+    </div>
+    <div class="tool" style="--n:2;--c:var(--green)">
+        <div><p><b>Brick Habits</b></p><p>A habit tracker that helps students build consistency by focusing on one habit at a time and tracking their progress over 21 days.</p></div>
+        <div class="play"><div class="days"></div></div>
+    </div>
+    <div class="tool" style="--n:3;--c:var(--plum)">
+        <div><p><b>Brick Focus</b></p><p>A focus tool designed to help students concentrate on their studies and make better use of their study time.</p></div>
+        <div class="play"><button class="ring" aria-label="Start or pause sample timer"></button></div>
+    </div>
+</div>
 
-    <hr>
+<div class="belt rev" aria-hidden="true"></div>
 
-    <h4>The Idea</h4>
-
-    <p>
-        I wanted to build something that could help students stay
-        organised without making things complicated. From keeping
-        track of homework to developing a daily study routine,
-        there are many small things students have to manage.
-    </p>
-
-    <p>
-        Brick is my attempt at bringing these things together in
-        one place, with each tool focusing on a particular part
-        of a student's daily routine.
-    </p>
-
-    <h4>What's Inside</h4>
-
-    <p><b>Brickday</b></p>
-    <p>
-        A task management tool to keep track of homework,
-        assignments, and everyday tasks.
-    </p>
-
-    <p><b>Brick Notes</b></p>
-    <p>
-        A connected note-taking application where students
-        can create, organise, and link their notes.
-    </p>
-
-    <p><b>Brick Habits</b></p>
-    <p>
-        A habit tracker that helps students build consistency
-        by focusing on one habit at a time and tracking their
-        progress over 21 days.
-    </p>
-
-    <p><b>Brick Focus</b></p>
-    <p>
-        A focus tool designed to help students concentrate
-        on their studies and make better use of their study time.
-    </p>
-
+<div class="next">
     <h4>What's Next</h4>
+    <p>Brick is something I want to keep developing and improving. The idea is to add more useful tools while keeping the experience simple enough for young students to use.</p>
+</div>
 
-    <p>
-        Brick is something I want to keep developing and improving.
-        The idea is to add more useful tools while keeping the
-        experience simple enough for young students to use.
-    </p>
+<h4>Links</h4>
+<ul>
+    <li style="--c:#151822"><a href="https://sadique010.github.io/Brick/">Brick Website</a></li>
+    <li style="--c:#d92f23"><a href="https://sadique010.github.io/Brickday/">Brickday</a></li>
+    <li style="--c:#1657d9"><a href="https://sadique010.github.io/Bricknotes/">Brick Notes</a></li>
+    <li style="--c:#007a52"><a href="https://sadique010.github.io/Brickhabits/">Brick Habits</a></li>
+    <li style="--c:#7b3bb5"><a href="https://sadique010.github.io/Brickfocus/">Brick Focus</a></li>
+</ul>
+</main>
 
-    <h4>Links</h4>
+<script>
+const $=s=>document.querySelectorAll(s),rand=n=>(Math.random()-.5)*n;
 
-    <ul>
-        <li><a href="https://sadique010.github.io/Brick/">Brick Website</a></li>
-        <li><a href="https://sadique010.github.io/Brickday/">Brickday</a></li>
-        <li><a href="https://sadique010.github.io/Bricknotes/">Brick Notes</a></li>
-        <li><a href="https://sadique010.github.io/Brickhabits/">Brick Habits</a></li>
-        <li><a href="https://sadique010.github.io/Brickfocus/">Brick Focus</a></li>
-    </ul>
+// Title: 5x7 letters made of bricks; hover knocks them loose
+const glyphs=['11110 10001 10001 11110 10001 10001 11110','11110 10001 10001 11110 10100 10010 10001','11111 00100 00100 00100 00100 00100 11111','01111 10000 10000 10000 10000 10000 01111','10001 10010 10100 11000 10100 10010 10001'].map(g=>g.split(' '));
+const colors=['--red','--yellow','--blue','--green','--plum'],word=document.getElementById('word');
+for(let r=0;r<7;r++)glyphs.forEach((g,n)=>{
+  [...g[r]].forEach((on,c)=>{
+    const e=document.createElement(on=='1'?'i':'span');
+    e.style.cssText=`--c:var(${colors[n]});--d:${(6-r)*.08+n*.1}s`;
+    word.append(e);
+  });
+  if(n<4)word.append(document.createElement('span'));
+});
+word.addEventListener('pointerover',e=>{
+  const b=e.target.closest('i');if(!b)return;
+  b.style.animation='none';
+  b.style.setProperty('--x',rand(60)+'px');b.style.setProperty('--y',rand(60)+'px');b.style.setProperty('--r',rand(90)+'deg');
+  b.classList.add('off');setTimeout(()=>b.classList.remove('off'),900);
+});
 
+const toggle=b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true'));
+const days=document.querySelector('.days');
+for(let i=1;i<=21;i++){
+  const b=document.createElement('button');
+  b.setAttribute('aria-label','Day '+i);b.setAttribute('aria-pressed',i<9);days.append(b);
+}
+$('.task,.days button').forEach(toggle);
+
+// Draggable linked notes
+const svg=document.querySelector('svg'),dots=[...$('circle')],lines=[...$('line')];
+const link=()=>lines.forEach((l,i)=>{
+  const a=dots[i],b=dots[(i+1)%3];
+  ['x1','y1','x2','y2'].forEach((k,j)=>l.setAttribute(k,(j<2?a:b).getAttribute(j%2?'cy':'cx')));
+});
+dots.forEach(d=>{
+  d.onpointerdown=e=>d.setPointerCapture(e.pointerId);
+  d.onpointermove=e=>{
+    if(!d.hasPointerCapture(e.pointerId))return;
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    d.setAttribute('cx',Math.max(25,Math.min(235,p.x)));d.setAttribute('cy',Math.max(25,Math.min(175,p.y)));link();
+  };
+});
+link();
+
+// Focus ring
+const ring=document.querySelector('.ring');let p=0,t;
+ring.onclick=()=>{
+  if(ring.classList.toggle('on'))t=setInterval(()=>{p=(p+1)%101;ring.style.setProperty('--p',p+'%')},100);
+  else clearInterval(t);
+};
+
+// Motion layer
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  $('h4,.intro,.idea p,.next,li').forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+
+  // wave through the title
+  setInterval(()=>$('#word i').forEach((b,i)=>b.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:500,delay:(i%29)*35,easing:'ease-in-out'})),4000);
+
+  // cursor trail and click burst
+  const cols=['--red','--yellow','--blue','--green','--plum'];let last=0,n=0;
+  const bit=(x,y,dx,dy)=>{
+    const b=document.createElement('i');b.className='bit';
+    b.style.cssText=`left:${x}px;top:${y}px;background:var(${cols[n++%5]})`;document.body.append(b);
+    b.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) rotate(${rand(360)}deg) scale(.3)`,opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>b.remove();
+  };
+  addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&e.timeStamp-last>60){last=e.timeStamp;bit(e.clientX,e.clientY,rand(30),50)}});
+  addEventListener('pointerdown',e=>{for(let i=0;i<12;i++)bit(e.clientX,e.clientY,rand(180),rand(180))});
+}
+// scroll: progress bar, and covered tool cards sink back
+const bar=document.querySelector('.bar'),cards=[...$('.tool')];
+const flow=()=>{
+  bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+  cards.forEach((c,i)=>{
+    const nx=cards[i+1];if(!nx||getComputedStyle(c).position!='sticky')return;
+    const k=Math.max(0,Math.min(1,1-(nx.getBoundingClientRect().top-c.getBoundingClientRect().top)/c.offsetHeight));
+    c.style.scale=1-k*.06;c.style.filter=`brightness(${1-k*.2})`;
+  });
+};
+addEventListener('scroll',flow,{passive:true});flow();
+</script>
 </body>
 </html>

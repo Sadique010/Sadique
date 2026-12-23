@@ -1,53 +1,192 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Budget Tracker</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2135B5;--paper:#F8F6EC;--ink:#151B42;--soft:#4A5076;--gold:#FFC83D;--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.76,0,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--blue);color:var(--paper);font:1.0625rem/1.65 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(35% 35% at 20% 25%,rgba(116,143,255,.55),transparent 70%),radial-gradient(30% 30% at 80% 75%,rgba(255,200,61,.22),transparent 70%);animation:ambientDrift 22s ease-in-out infinite alternate}
+@keyframes ambientDrift{to{transform:translate3d(6%,-5%,0) scale(1.12)}}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:68rem;margin:auto;padding:1rem clamp(1.25rem,5vw,3rem) 6rem}
+h1,h4{font-family:Syne,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1}
+header{position:relative;padding:clamp(3rem,9vh,6rem) 0 4rem}
+h1{font-size:clamp(3.4rem,11vw,8rem);margin-bottom:2rem}
+.mask{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.mask i{display:block;font-style:normal}
+.mask+.mask i{color:var(--gold)}
+header p{max-width:52ch;font-size:clamp(1.15rem,2vw,1.4rem)}
+.coin{position:absolute;right:0;top:4rem;width:clamp(6rem,15vw,12rem);aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--blue);border:.5rem double var(--blue);outline:.5rem solid var(--gold);display:grid;place-items:center;font:700 clamp(3rem,8vw,6.5rem)/1 'DM Sans',sans-serif;animation:flip 7s var(--io) infinite}
+@keyframes flip{0%,55%{transform:perspective(600px) rotateY(0)}100%{transform:perspective(600px) rotateY(1turn)}}
+@media(max-width:700px){.coin{display:none}}
+hr{border:0;height:14px;background:linear-gradient(-45deg,var(--paper) 7px,transparent 0) 0 0/14px 14px,linear-gradient(45deg,var(--paper) 7px,transparent 0) 0 0/14px 14px}
+.receipt{background:var(--paper);color:var(--ink);padding:1rem clamp(1.25rem,5vw,4.5rem) 3rem}
+.tear{height:14px;background:linear-gradient(135deg,var(--paper) 7px,transparent 0) 0 0/14px 14px,linear-gradient(-135deg,var(--paper) 7px,transparent 0) 0 0/14px 14px}
+section{position:relative;display:grid;gap:1.5rem;padding:clamp(3rem,7vw,5rem) 0}
+section::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);transform-origin:left}
+section:first-child::before{display:none}
+h4{font-size:clamp(2rem,3.6vw,2.8rem);align-self:start}
+@media(min-width:860px){section{grid-template-columns:4fr 8fr;gap:3rem}}
+.body p{max-width:60ch}.body p:first-child{font-size:1.35rem;line-height:1.55}.body p+p{margin-top:1.25rem;color:var(--soft)}
+ul{list-style:none;counter-reset:n}
+li>b{display:block;font:700 1.4rem/1.3 Syne,sans-serif;margin-bottom:.3rem}
+.body li:has(>b){counter-increment:n;position:relative;padding:1.5rem 0 1.5rem 4rem;border-bottom:1px solid #C9C8D6}
+.body li:has(>b)::before{content:counter(n);position:absolute;left:0;top:1.5rem;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:500 1rem 'DM Mono',monospace}
+a{position:relative;isolation:isolate;display:flex;align-items:center;gap:.75rem;min-height:48px;color:inherit;text-decoration:none;font-weight:700;transition:color .35s}
+a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--io);border-radius:inherit}
+a:hover::before,a:focus-visible::before{transform:scaleX(1)}
+a:hover,a:focus-visible{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wrap>a{display:inline-flex;padding:0 1.1rem;border:1px solid rgba(248,246,236,.5);border-radius:3rem;font:500 .9rem 'DM Mono',monospace}
+.receipt a{justify-content:space-between;padding:1.75rem 1.5rem;background:var(--ink);color:var(--paper);border-radius:.75rem;font:800 clamp(1.8rem,4vw,3rem)/1.1 Syne,sans-serif}
+.receipt a:hover,.receipt a:focus-visible{color:var(--ink)}
+.receipt a:focus-visible{outline-color:var(--blue)}
+.arr{display:inline-block;overflow:hidden;--fly:flyUp}
+.arr b{display:block;font-weight:500}
+.back{--fly:flyBack}
+a:hover .arr b,a:focus-visible .arr b{animation:var(--fly) .6s var(--io)}
+@keyframes flyUp{45%{transform:translate(110%,-110%)}46%{transform:translate(-110%,110%)}}
+@keyframes flyBack{45%{transform:translateX(-110%)}46%{transform:translateX(110%)}}
+.js .r,.js .mask i{opacity:0;transform:translateY(32px);transition:opacity .8s var(--out) var(--d,0s),transform 1s var(--out) var(--d,0s)}
+.js .mask i,.js h4.r{transform:translateY(110%)}
+.js .r.in,.js .mask i.in{opacity:1;transform:none}
+.js section::before{transform:scaleX(0);transition:transform 1.3s var(--io)}
+.js section.in::before{transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* finish pass */
+.wrap{max-width:62rem}
+header{padding:clamp(2.5rem,7vh,5rem) 0 3.5rem}
+h1{font-size:clamp(3.8rem,12.5vw,9.5rem);line-height:.92;letter-spacing:-.045em}
+header p{max-width:46ch;line-height:1.6}
+.coin{top:5rem;border:0;outline:0;box-shadow:inset 0 0 0 .45rem var(--gold),inset 0 0 0 .7rem var(--blue),inset 0 0 0 .85rem var(--gold),.5rem .6rem 0 #C7901A,0 2rem 3rem rgba(8,14,70,.45)}
+.coin.s{width:4rem;top:17rem;right:13rem;font-size:2rem;animation-delay:-3s;box-shadow:inset 0 0 0 .25rem var(--gold),inset 0 0 0 .38rem var(--blue),.25rem .3rem 0 #C7901A}
+@media(max-width:700px){.coin.s{display:none}}
+hr{position:relative;z-index:2;height:18px;margin:0 -1rem;border-radius:99px;background:#0D1650;box-shadow:inset 0 4px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.25)}
+.paper{margin-top:-9px;filter:drop-shadow(0 2rem 2.5rem rgba(8,14,70,.45))}
+.js .paper{clip-path:inset(0 -10% 100% -10%);animation:print 2.4s .5s var(--io) forwards}
+@keyframes print{to{clip-path:inset(0 -10% -10% -10%)}}
+.receipt{padding-top:2rem;background:linear-gradient(180deg,rgba(21,27,66,.1),transparent 3rem),var(--paper)}
+section{padding:clamp(3rem,6vw,4.5rem) 0}
+h4{letter-spacing:-.035em}
+.body p+p{font-size:1.125rem;line-height:1.75}
+.body li:has(>b){padding:1.75rem 0 1.75rem 5rem;border-bottom:1px dashed #B9B8CC}
+.body li:has(>b):first-child{padding-top:0}
+.body li:has(>b):first-child::before{top:0}
+.body li:last-child{border:0}
+li>b{font-family:Syne,system-ui,sans-serif;letter-spacing:-.02em}
+.body li:has(>b)::before{content:"";width:3.5rem;height:3.5rem;top:1.75rem;border-radius:1rem;background:var(--gold) center/1.75rem no-repeat;transition:transform .5s var(--out)}
+.body li:has(>b):hover::before{transform:rotate(-8deg) scale(1.08)}
+.body li:nth-child(1):has(>b)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151B42' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'/%3E%3C/svg%3E")}
+.body li:nth-child(2):has(>b)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151B42' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17a8 8 0 1 1 16 0M12 17l4-5M4 20h16'/%3E%3C/svg%3E")}
+.body li:nth-child(3):has(>b)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151B42' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.500 9H15z'/%3E%3C/svg%3E")}
+section:last-child{grid-template-columns:1fr;text-align:center}
+section:last-child h4{justify-self:center}
+.receipt a{text-align:left;padding:2.25rem 2rem;border-radius:1.25rem}
+.arr{font-size:1.2em}
+.barcode{height:4rem;width:min(18rem,70%);margin:1rem auto 0;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 17px)}
+@media(prefers-reduced-motion:reduce){.js .paper{clip-path:none}}
+
+/* detail pass */
+::selection{background:var(--gold);color:var(--ink)}
+p{text-wrap:pretty}
+.coin{animation:flip 7s var(--io) infinite,drop 1.4s var(--out) backwards}
+.coin.s{animation-delay:-3s,.25s}
+@keyframes drop{from{translate:0 -14rem;opacity:0}}
+.js .paper{animation:print 2.6s .5s forwards;animation-timing-function:var(--io)}
+@keyframes print{0%{clip-path:inset(0 -10% 100% -10%)}30%{clip-path:inset(0 -10% 82% -10%)}38%{clip-path:inset(0 -10% 82% -10%)}65%{clip-path:inset(0 -10% 55% -10%)}72%{clip-path:inset(0 -10% 55% -10%)}100%{clip-path:inset(0 -10% -10% -10%)}}
+h4{position:relative;isolation:isolate;justify-self:start}
+h4::after{content:"";position:absolute;z-index:-1;left:-.15em;right:-.15em;bottom:.02em;height:.38em;background:var(--gold);transform-origin:left}
+.js h4::after{transform:scaleX(0);transition:transform .8s .5s var(--io)}
+.js h4.in::after{transform:none}
+.receipt a{mask:radial-gradient(circle at left,transparent .8rem,#000 .84rem) left/51% 100% no-repeat,radial-gradient(circle at right,transparent .8rem,#000 .84rem) right/51% 100% no-repeat;padding-inline:2.5rem}
+.receipt a:focus-visible{outline:3px solid var(--blue);outline-offset:-8px}
+.barcode{position:relative;overflow:hidden;margin-top:1.5rem}
+.barcode::after{content:"";position:absolute;inset:0 auto 0 0;width:100%;border-left:3px solid #E5484D;animation:scan 3.5s var(--io) infinite alternate}
+@keyframes scan{to{transform:translateX(calc(100% - 3px))}}
+@media(prefers-reduced-motion:reduce){.coin,.barcode::after{animation:none!important}}
+@media print{.js .paper{clip-path:none;animation:none}}
+</style>
 </head>
-
-<body style="padding: 30px 60px;">
-
-    <a href="../index.html">← Back to Home</a>
-
-    <h1>Budget Tracker</h1>
-
-    <p>
-        A personal finance tracker built with university students
-        in mind. It helps keep track of everyday expenses, manage
-        budgets, and understand spending habits.
-    </p>
-
-    <hr>
-
-    <h4>The Idea</h4>
-
-    <p>
-        Managing money as a university student can be tricky.
-        Small daily expenses often add up, and it is easy to lose
-        track of where the money goes.
-    </p>
-
-    <p>
-        I wanted to build a simple application where students
-        could record their expenses, keep an eye on their budgets,
-        and get a clearer picture of their spending without
-        needing complicated finance tools.
-    </p>
-
-    <h4>Features</h4>
-
-    <ul>
-        <li><b>Expense Tracking:</b> Record everyday expenses and keep track of spending.</li>
-        <li><b>Budget Management:</b> Set budgets and monitor expenses against them.</li>
-        <li><b>Expense Overview:</b> Get a clear view of spending and understand where money goes.</li>
-    </ul>
-
-    <h4>Links</h4>
-
-    <ul>
-        <li><a href="https://budget-eight-neon.vercel.app/">Live Project</a></li>
-    </ul>
-
+<body>
+<div class="wrap">
+<a href="../index.html">← Back to Home</a>
+<header><div class="coin" aria-hidden="true">₹</div><div class="coin s" aria-hidden="true">₹</div><h1>Budget Tracker</h1>
+<p>A personal finance tracker built with university students in mind. It helps keep track of everyday expenses, manage budgets, and understand spending habits.</p></header>
+<hr>
+<div class="paper"><main class="receipt">
+<section>
+<h4>The Idea</h4><div class="body">
+<p>Managing money as a university student can be tricky. Small daily expenses often add up, and it is easy to lose track of where the money goes.</p>
+<p>I wanted to build a simple application where students could record their expenses, keep an eye on their budgets, and get a clearer picture of their spending without needing complicated finance tools.</p></div>
+</section>
+<section>
+<h4>Features</h4><div class="body">
+<ul>
+<li><b>Expense Tracking:</b> Record everyday expenses and keep track of spending.</li>
+<li><b>Budget Management:</b> Set budgets and monitor expenses against them.</li>
+<li><b>Expense Overview:</b> Get a clear view of spending and understand where money goes.</li>
+</ul></div>
+</section>
+<section>
+<h4>Links</h4><div class="body">
+<ul>
+<li><a href="https://budget-eight-neon.vercel.app/">Live Project</a></li>
+</ul></div>
+</section>
+<div class="barcode" aria-hidden="true"></div></main>
+<div class="tear" aria-hidden="true"></div></div>
+</div>
+<script>
+(()=>{
+const $=q=>document.querySelectorAll(q),root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('a').forEach((a,n)=>{
+  const s=document.createElement('span');s.className=n?'arr':'arr back';s.setAttribute('aria-hidden','true');
+  s.innerHTML=`<b>${n?'↗':'←'}</b>`;
+  if(n)a.append(s);else{a.textContent=a.textContent.replace('← ','');a.prepend(s)}
+});
+const h=document.querySelector('h1');h.setAttribute('aria-label',h.textContent);
+h.innerHTML=h.textContent.split(' ').map(w=>`<span class="mask" aria-hidden="true"><i>${w}</i></span>`).join(' ');
+if(calm||!window.IntersectionObserver)return;
+root.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+$('.mask i,header p,h4,.body p,li,section').forEach(e=>{
+  if(!e.matches('section,.mask i'))e.classList.add('r');
+  const p=e.matches('.mask i')?e.parentNode:e;
+  e.style.setProperty('--d',Math.min([...p.parentNode.children].indexOf(p),6)*.09+'s');
+  io.observe(e.matches('.mask i,h4')?p.closest('header,section'):e);
+  if(e.matches('.mask i,h4'))new IntersectionObserver(([x],o)=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}}).observe(e.parentNode);
+});
+if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+$('a').forEach(a=>{
+  let x=0,y=0,tx=0,ty=0,raf=0;
+  const tick=()=>{
+    x+=(tx-x)*.15;y+=(ty-y)*.15;
+    const rest=Math.abs(tx-x)+Math.abs(ty-y)<.1;
+    a.style.transform=rest&&!tx&&!ty?'':`translate3d(${x}px,${y}px,0)`;
+    raf=rest?0:requestAnimationFrame(tick);
+  };
+  const go=()=>{raf=raf||requestAnimationFrame(tick)};
+  a.addEventListener('pointermove',ev=>{
+    const r=a.getBoundingClientRect();
+    tx=Math.max(-8,Math.min(8,(ev.clientX-r.left+x-r.width/2)*.06));
+    ty=Math.max(-6,Math.min(6,(ev.clientY-r.top+y-r.height/2)*.15));go();
+  });
+  a.addEventListener('pointerleave',()=>{tx=ty=0;go()});
+});
+})();
+</script>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.querySelectorAll('.coin');let raf=0;
+addEventListener('scroll',()=>{raf=raf||requestAnimationFrame(()=>{raf=0;c.forEach((e,i)=>e.style.translate=`0 ${scrollY*(i?.45:.22)}px`)})},{passive:true});
+})();
+</script>
 </body>
 </html>

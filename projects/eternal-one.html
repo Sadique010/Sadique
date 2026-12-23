@@ -1,98 +1,157 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Eternal One</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal One</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14112A;--panel:#1E1A3B;--bone:#EEEAF7;--mist:#B4ADD0;--gold:#F4C35A;--violet:#8F7BFF;--line:#38315F;--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.76,0,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--bone);font:1.0625rem/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(35% 35% at 75% 25%,rgba(143,123,255,.3),transparent 70%),radial-gradient(30% 30% at 20% 75%,rgba(244,195,90,.14),transparent 70%);animation:ambientDrift 22s ease-in-out infinite alternate}
+@keyframes ambientDrift{to{transform:translate3d(-6%,5%,0) scale(1.12)}}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:76rem;margin:auto;padding:1rem clamp(1.25rem,6vw,5rem) 6rem}
+h1,h4{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;line-height:1}
+header{position:relative;isolation:isolate;padding:clamp(3rem,10vh,7rem) 0 6rem}
+h1{font-size:clamp(5rem,19vw,15rem);font-weight:900;letter-spacing:-.03em;line-height:.86;margin-bottom:2.5rem}
+.mask{display:block;overflow:hidden;padding-top:.04em}
+.mask i{display:block;font-style:normal}
+.mask+.mask i{color:var(--gold)}
+header p{max-width:52ch;font-size:clamp(1.15rem,2vw,1.45rem);color:var(--mist)}
+.dial{position:absolute;z-index:-1;right:-9rem;top:1rem;width:min(38rem,90vw);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--violet) 0 .5deg,transparent .5deg 6deg);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 87%);mask:radial-gradient(closest-side,transparent 86%,#000 87%);opacity:.55;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+hr{border:0;height:0}
+section{display:grid;gap:1.75rem;padding:clamp(4rem,9vw,7rem) 0;position:relative}
+section::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left}
+h4{font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;letter-spacing:-.01em;align-self:start}
+@media(min-width:860px){section{grid-template-columns:4fr 8fr;gap:3rem}}
+.body p{max-width:62ch}.body p+p{margin-top:1.25rem;color:var(--mist)}
+.body p:first-child{font-size:1.3rem}
+ul{list-style:none}
+.features ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+.features li{background:var(--panel);border-top:2px solid var(--violet);padding:1.5rem 1.25rem;font-weight:500}
+.features li:last-child{grid-column:1/-1}
+.ranks .body p+p{color:var(--bone);border-left:4px solid var(--gold);padding-left:1.5rem;font-size:1.3rem}
+a{position:relative;isolation:isolate;display:flex;align-items:center;gap:.75rem;min-height:48px;color:var(--bone);text-decoration:none;font-weight:700;transition:opacity .35s var(--out),color .35s}
+a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--violet);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--io)}
+a:hover::before,a:focus-visible::before{transform:scaleX(1)}
+a:hover,a:focus-visible{color:var(--night)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap>a{display:inline-flex;padding:0 1rem;font:500 .9rem 'IBM Plex Mono',monospace;border:1px solid var(--line)}
+.links li{border-bottom:1px solid var(--line)}
+.links a{justify-content:space-between;padding:1.5rem 1rem;font:800 clamp(1.8rem,4vw,3.2rem)/1.1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase}
+.links ul:hover a,.links ul:focus-within a{opacity:.35}
+.links ul a:hover,.links ul a:focus-visible{opacity:1}
+.arr{display:inline-block;overflow:hidden}
+.arr b{display:block;font-weight:500}
+a:hover .arr b,a:focus-visible .arr b{animation:var(--fly) .6s var(--io)}
+.arr{--fly:flyUp}
+.back{--fly:flyBack}
+@keyframes flyUp{45%{transform:translate(110%,-110%)}46%{transform:translate(-110%,110%)}}
+@keyframes flyBack{45%{transform:translateX(-110%)}46%{transform:translateX(110%)}}
+.rail{position:fixed;right:1.25rem;top:50%;translate:0 -50%;display:none;flex-direction:column;align-items:center;gap:.75rem;font:.7rem 'IBM Plex Mono',monospace;color:var(--mist)}
+.rail span{writing-mode:vertical-rl}
+.rail i{width:3px;height:34vh;background:var(--line);display:flex;flex-direction:column}
+.rail i::after{content:"";flex:1;background:var(--gold);transform:scaleY(var(--p,0));transform-origin:top}
+@media(min-width:1100px){.rail{display:flex}}
+.js .r,.js .mask i{opacity:0;transform:translateY(32px);transition:opacity .8s var(--out) var(--d,0s),transform 1s var(--out) var(--d,0s)}
+.js .mask i,.js h4.r{transform:translateY(110%)}
+.js .r.in,.js .mask i.in{opacity:1;transform:none}
+.js section::before{transform:scaleX(0);transition:transform 1.3s var(--io)}
+.js section.in::before{transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
-<body style="padding: 30px 60px;">
-
-    <a href="../index.html">← Back to Home</a>
-
-    <h1>Eternal One</h1>
-
-    <p>
-        Eternal One is a gamified study timer that turns focused
-        study hours into points, ranks, and measurable progress.
-        It is built around a simple idea: making consistency in
-        studying feel rewarding.
-    </p>
-
-    <hr>
-
-    <h4>The Idea</h4>
-
-    <p>
-        I wanted to make a study timer that felt a little different
-        from the usual timers. Being into competitive games like
-        Valorant, I have always liked progression systems, ranks,
-        and the feeling of working towards the next level.
-    </p>
-
-    <p>
-        So I brought that idea into studying. Instead of just
-        tracking time, Eternal One gives you points for every
-        focused hour and lets you progress through different ranks
-        as you put in the work.
-    </p>
-
-    <h4>How It Works</h4>
-
-    <p>
-        The basic idea is simple: one hour of focused study earns
-        one point. As points accumulate, you move through a series
-        of ranks, starting from Wanderer and progressing towards
-        the higher ranks.
-    </p>
-
-    <p>
-        The ranks are designed to give a sense of progression and
-        make your study journey more engaging. Your study time,
-        points, and highest progress are tracked along the way.
-    </p>
-
-    <h4>Features</h4>
-
-    <ul>
-        <li>Study timer to track focused sessions.</li>
-        <li>One point for every hour of focused study.</li>
-        <li>Multiple ranks and progression levels.</li>
-        <li>Leaderboard to compare progress with other students.</li>
-        <li>Personal study statistics and high scores.</li>
-        <li>Firebase authentication and Firestore for storing user data.</li>
-        <li>Multiple themes and timer customisation.</li>
-    </ul>
-
-    <h4>The Rank System</h4>
-
-    <p>
-        The rank system is one of the main parts of Eternal One.
-        It takes inspiration from competitive games, where you
-        progress through ranks as you improve.
-    </p>
-
-    <p>
-        Eternal One has ranks ranging from Wanderer to Eternal,
-        with multiple levels in between. The final milestone is
-        THE ETERNAL ONE, achieved after accumulating 250 study points.
-    </p>
-
-    <h4>What's Next</h4>
-
-    <p>
-        I want to keep improving Eternal One and make the study
-        experience more useful without losing its simplicity.
-        The main focus is on making it a place where students
-        can track their effort and see their progress over time.
-    </p>
-
-    <h4>Links</h4>
-
-    <ul>
-        <li><a href="https://sadique-rehman.github.io/timer/index.html">Live Project</a></li>
-        <li><a href="https://github.com/Sadique-Rehman/timer">GitHub Repository</a></li>
-    </ul>
-
+<body>
+<div class="wrap">
+<a href="../index.html">← Back to Home</a>
+<header><div class="dial" aria-hidden="true"></div><h1>Eternal One</h1>
+<p>Eternal One is a gamified study timer that turns focused study hours into points, ranks, and measurable progress. It is built around a simple idea: making consistency in studying feel rewarding.</p></header>
+<hr>
+<section class="idea">
+<h4>The Idea</h4><div class=body>
+<p>I wanted to make a study timer that felt a little different from the usual timers. Being into competitive games like Valorant, I have always liked progression systems, ranks, and the feeling of working towards the next level.</p>
+<p>So I brought that idea into studying. Instead of just tracking time, Eternal One gives you points for every focused hour and lets you progress through different ranks as you put in the work.</p></div>
+</section>
+<section class="how">
+<h4>How It Works</h4><div class=body>
+<p>The basic idea is simple: one hour of focused study earns one point. As points accumulate, you move through a series of ranks, starting from Wanderer and progressing towards the higher ranks.</p>
+<p>The ranks are designed to give a sense of progression and make your study journey more engaging. Your study time, points, and highest progress are tracked along the way.</p></div>
+</section>
+<section class="features">
+<h4>Features</h4><div class=body>
+<ul>
+<li>Study timer to track focused sessions.</li>
+<li>One point for every hour of focused study.</li>
+<li>Multiple ranks and progression levels.</li>
+<li>Leaderboard to compare progress with other students.</li>
+<li>Personal study statistics and high scores.</li>
+<li>Firebase authentication and Firestore for storing user data.</li>
+<li>Multiple themes and timer customisation.</li>
+</ul></div>
+</section>
+<section class="ranks">
+<h4>The Rank System</h4><div class=body>
+<p>The rank system is one of the main parts of Eternal One. It takes inspiration from competitive games, where you progress through ranks as you improve.</p>
+<p>Eternal One has ranks ranging from Wanderer to Eternal, with multiple levels in between. The final milestone is THE ETERNAL ONE, achieved after accumulating 250 study points.</p></div>
+</section>
+<section class="next">
+<h4>What's Next</h4><div class=body>
+<p>I want to keep improving Eternal One and make the study experience more useful without losing its simplicity. The main focus is on making it a place where students can track their effort and see their progress over time.</p></div>
+</section>
+<section class="links">
+<h4>Links</h4><div class=body>
+<ul>
+<li><a href="https://sadique-rehman.github.io/timer/index.html">Live Project</a></li>
+<li><a href="https://github.com/Sadique-Rehman/timer">GitHub Repository</a></li>
+</ul></div>
+</section>
+</div>
+<div class="rail" aria-hidden="true"><span>Wanderer</span><i></i><span>Eternal One</span></div>
+<script>
+(()=>{
+const $=q=>document.querySelectorAll(q),root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('a').forEach((a,n)=>{
+  const s=document.createElement('span');s.className=n?'arr':'arr back';s.setAttribute('aria-hidden','true');
+  s.innerHTML=`<b>${n?'↗':'←'}</b>`;
+  if(n)a.append(s);else{a.textContent=a.textContent.replace('← ','');a.prepend(s)}
+});
+const h=document.querySelector('h1');h.setAttribute('aria-label',h.textContent);
+h.innerHTML=h.textContent.split(' ').map(w=>`<span class="mask" aria-hidden="true"><i>${w}</i></span>`).join(' ');
+const rail=document.querySelector('.rail');
+const prog=()=>rail.style.setProperty('--p',scrollY/Math.max(1,root.scrollHeight-innerHeight));
+addEventListener('scroll',prog,{passive:true});prog();
+if(calm||!window.IntersectionObserver)return;
+root.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+$('.mask i,header p,h4,.body p,li,section').forEach(e=>{
+  if(!e.matches('section,.mask i'))e.classList.add('r');
+  const p=e.matches('.mask i')?e.parentNode:e;
+  e.style.setProperty('--d',Math.min([...p.parentNode.children].indexOf(p),6)*.09+'s');
+  io.observe(e.matches('.mask i,h4')?p.closest('header,section'):e);
+  if(e.matches('.mask i,h4'))new IntersectionObserver(([x],o)=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}}).observe(e.parentNode);
+});
+if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+$('a').forEach(a=>{
+  let x=0,y=0,tx=0,ty=0,raf=0;
+  const tick=()=>{
+    x+=(tx-x)*.15;y+=(ty-y)*.15;
+    const rest=Math.abs(tx-x)+Math.abs(ty-y)<.1;
+    a.style.transform=rest&&!tx&&!ty?'':`translate3d(${x}px,${y}px,0)`;
+    raf=rest?0:requestAnimationFrame(tick);
+  };
+  const go=()=>{raf=raf||requestAnimationFrame(tick)};
+  a.addEventListener('pointermove',ev=>{
+    const r=a.getBoundingClientRect();
+    tx=Math.max(-8,Math.min(8,(ev.clientX-r.left+x-r.width/2)*.06));
+    ty=Math.max(-6,Math.min(6,(ev.clientY-r.top+y-r.height/2)*.15));go();
+  });
+  a.addEventListener('pointerleave',()=>{tx=ty=0;go()});
+});
+})();
+</script>
 </body>
 </html>

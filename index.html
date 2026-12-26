@@ -1,81 +1,366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sadique Rehman</title>
-<meta name="description" content="Sadique Rehman, computer science student. Projects, DSA and notes.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-body{margin:0;background:#fff;color:#333;font:18px/1.4 Helvetica,Arial,sans-serif}
-a{color:#00c;text-decoration:underline}
-header{display:flex;justify-content:center;align-items:center;gap:20px;padding:20px}
-header>img{width:240px;height:240px;border-radius:50%;object-fit:cover}
-header>div{width:340px}
-h1{margin:0 0 14px;font-size:35px;font-weight:400}
-header p{margin:0 0 12px;font-style:italic;color:#999}
-nav{display:flex;gap:5px}
-nav a{width:40px;height:40px;border-radius:50%;background:#333;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
-nav i{font-size:22px}
-nav svg{width:22px;height:22px}
-hr{border:0;height:1px;margin:8px 16px 20px;background:linear-gradient(90deg,transparent,#555,transparent)}
-main{max-width:800px;margin:auto;padding:0 20px 40px}
-section{display:grid;grid-template-columns:160px 1fr;gap:30px;border-bottom:1px solid #ddd;padding:30px 0;font-size:18px;line-height:1.4}
-section:last-child{border:0}
-h2{margin:0;font-size:18px;font-weight:400;color:#888;text-align:right}
-section p,section ul{margin:0 0 14px}
-ul{padding-left:18px}
-li{margin-bottom:8px}
-@media(max-width:640px){header{flex-direction:column;text-align:center}nav{justify-content:center}section{grid-template-columns:1fr;gap:10px}h2{text-align:left}}
-</style>
-</head>
-<body>
-<header>
-  <img src="me.jpg" alt="Sadique Rehman" onerror="this.remove()">
-  <div>
-    <h1>Sadique Rehman</h1>
-    <p>I'm a computer science student who enjoys solving problems, building useful products, and exploring how technology works. I like turning ideas into things people can actually use.</p>
-    <nav><a href="https://github.com/Sadique010" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://www.linkedin.com/in/sadique-rehman/" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://leetcode.com/u/SadiqueRehman/" title="Leetcode" aria-label="Leetcode"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LeetCode</title><path fill="#fff" d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg></a><a href="images/Resume.pdf" title="Resume" aria-label="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 8.5h2"/></svg></a><a href="mailto:worksadique01@gmail.com" title="Mail me" aria-label="Mail me"><i class="fa-solid fa-envelope"></i></a></nav>
-  </div>
-</header>
-<hr>
-<main>
-<section>
-  <h2>Currently Learning</h2>
-  <ul><li>DSA <a href="https://takeuforward.org/profile/sadique010">(Striver's A2Z Sheet) Profile</a></li><li>Web Development : 100xDevs (JavaScript, full-stack development)</li><li>Reading : The Pragmatic Programmer by David Thomas and Andrew Hunt</li></ul>
-</section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sadique Rehman</title>
+    <meta
+      name="description"
+      content="Sadique Rehman, computer science student. Projects, DSA and notes."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <style>
+      /* Base */
+      body {
+        margin: 0;
+        background: #fff;
+        color: #333;
+        font:
+          18px/1.4 Helvetica,
+          Arial,
+          sans-serif;
+      }
+      a {
+        color: #00c;
+        text-decoration: underline;
+      }
 
-<section>
-  <h2>Projects</h2>
-  <div>
-    <p><a href="projects/tree-monitoring.html">Tree Plantation Monitoring</a><br>An AI-based project exploring computer vision to detect and monitor trees in plantation areas.</p>
-    <p><a href="projects/brick.html">Brick</a><br>A productivity ecosystem built to help students manage tasks, take notes, and build consistent habits.</p>
-    <p><a href="projects/eternal-one.html">Eternal One</a><br>A gamified study timer that turns focused study hours into points, ranks, and measurable progress.</p>
-    <p><a href="projects/budget-tracker.html">Budget Tracker</a><br>A personal finance tracker designed to help university students manage and understand their expenses.</p>
-    </div>
-</section>
+      /* Header */
+      header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+      }
+      header > img {
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      header > div {
+        width: 340px;
+      }
+      h1 {
+        margin: 0 0 14px;
+        font-size: 35px;
+        font-weight: 400;
+      }
+      header p {
+        margin: 0 0 12px;
+        font-style: italic;
+        color: #999;
+      }
 
-<section>
-  <h2>Writing &amp; Notes</h2>
-  <ul>
-    <li><a href="Writings/Readings/readings.html">Readings</a> Ideas and notes from things I read.</li>
-    <li><a href="Writings/Experiences/experiences.html">Experiences</a> Things I've experienced and learned.</li>
-    <li><a href="Writings/Learning/learning.html">Learning</a> Technical concepts and things I'm figuring out.</li>
-  </ul>
-</section>
+      /* Divider and content */
+      hr {
+        border: 0;
+        height: 1px;
+        margin: 8px 16px 20px;
+        background: linear-gradient(90deg, transparent, #555, transparent);
+      }
+      main {
+        max-width: 800px;
+        margin: auto;
+        padding: 0 20px 40px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 30px;
+        border-bottom: 1px solid #ddd;
+        padding: 30px 0;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      section:last-child {
+        border: 0;
+      }
+      h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 400;
+        color: #888;
+        text-align: right;
+      }
+      section p,
+      section ul {
+        margin: 0 0 14px;
+      }
+      ul {
+        padding-left: 18px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
 
-<section>
-  <h2>more about me :)</h2>
-  <div>
-    <p>i enjoy building things that solve real-world problems. i believe good software doesn't have to be complicated; it just needs to be useful, intuitive, and simple enough for people to use.</p>
-    <p>on the technical side, i love engineering and exploring how things work under the hood. i'm still pretty new to a lot of it, and there's so much more to learn. honestly, it's crazy how much there is to explore, and i love it!</p>
-    <p>i enjoy solving DSA problems on <a href="https://leetcode.com/u/SadiqueRehman/">leetcode</a>, understanding patterns, and getting better at problem-solving. hoping to make my way to codeforces soon!</p>
-    <p>outside of coding, i'm into valorant and esports. i guess the competitive spirit never really leaves me.</p>
-    <p>and yeah, DSA is THE MOST addictive thing to me right now :)</p>
-  </div>
-</section>
+      /* Icon buttons */
+      nav {
+        display: flex;
+        gap: 8px;
+      }
+      nav a {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #333;
+        color: #fff;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform 0.18s ease-out,
+          background-color 0.18s,
+          color 0.18s,
+          box-shadow 0.18s;
+      }
+      nav svg {
+        display: block;
+        fill: currentColor;
+      }
+      nav a:focus-visible {
+        outline: 2px solid #00c;
+        outline-offset: 3px;
+      }
+      nav a.gh {
+        background: none;
+        color: #333;
+      }
+      @media (hover: hover) {
+        nav a:hover {
+          transform: translateY(-2px);
+          background: #000;
+        }
+        nav a.gh:hover {
+          background: none;
+          color: #000;
+        }
+        nav a.in:hover {
+          background: #0a66c2;
+        }
+        nav a.lc:hover {
+          background: #ffa116;
+        }
+        nav a.ml:hover {
+          background: #fc413d;
+        }
+        nav a:hover::after {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+      nav a:active {
+        transform: scale(0.93);
+        box-shadow: none;
+      }
 
-</main>
-</body>
+      /* Icon name labels */
+      nav a::after {
+        content: attr(aria-label);
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #333;
+        color: #fff;
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.15s,
+          visibility 0.15s;
+      }
+      nav a:focus-visible::after {
+        opacity: 1;
+        visibility: visible;
+      }
+      nav a.lc svg {
+        transform: translateX(0.5px);
+      }
+
+      /* Mobile, motion and print */
+      @media (max-width: 640px) {
+        header {
+          flex-direction: column;
+          text-align: center;
+        }
+        nav {
+          justify-content: center;
+        }
+        section {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        h2 {
+          text-align: left;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        nav a {
+          transition: none;
+        }
+        nav a:hover,
+        nav a:active {
+          transform: none;
+        }
+      }
+      @media print {
+        nav a {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        nav a::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="me.jpg" alt="Sadique Rehman" onerror="this.remove()" />
+      <div>
+        <h1>Sadique Rehman</h1>
+        <p>
+          I'm a computer science student who enjoys solving problems, building useful products, and
+          exploring how technology works. I like turning ideas into things people can actually use.
+        </p>
+        <!-- Icons: GitHub Octicons (MIT), Simple Icons (CC0), Font Awesome Free 6 (CC BY 4.0, fontawesome.com) -->
+        <nav>
+          <a class="gh" href="https://github.com/Sadique010" aria-label="GitHub">
+            <svg viewBox="0.5 1 23 23" width="44" height="44" aria-hidden="true">
+              <path
+                d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+              />
+            </svg>
+          </a>
+          <a class="in" href="https://www.linkedin.com/in/sadique-rehman/" aria-label="LinkedIn">
+            <svg viewBox="0 0 448 448" width="20" height="20" aria-hidden="true">
+              <path
+                d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"
+              />
+            </svg>
+          </a>
+          <a class="lc" href="https://leetcode.com/u/SadiqueRehman/" aria-label="LeetCode">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path
+                d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"
+              />
+            </svg>
+          </a>
+          <a class="cv" href="images/Resume.pdf" aria-label="Resume">
+            <svg viewBox="0 0 384 512" width="20" height="20" aria-hidden="true">
+              <path
+                d="M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM120 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"
+              />
+            </svg>
+          </a>
+          <a class="ml" href="mailto:worksadique01@gmail.com" aria-label="Email">
+            <svg viewBox="0 64 512 384" width="20" height="20" aria-hidden="true">
+              <path
+                d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <hr />
+    <main>
+      <section>
+        <h2>Currently Learning</h2>
+        <ul>
+          <li>
+            DSA
+            <a href="https://takeuforward.org/profile/sadique010">(Striver's A2Z Sheet) Profile</a>
+          </li>
+          <li>Web Development : 100xDevs (JavaScript, full-stack development)</li>
+          <li>Reading : The Pragmatic Programmer by David Thomas and Andrew Hunt</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div>
+          <p>
+            <a href="projects/tree-monitoring.html">Tree Plantation Monitoring</a>
+            <br />
+            An AI-based project exploring computer vision to detect and monitor trees in plantation
+            areas.
+          </p>
+          <p>
+            <a href="projects/brick.html">Brick</a>
+            <br />
+            A productivity ecosystem built to help students manage tasks, take notes, and build
+            consistent habits.
+          </p>
+          <p>
+            <a href="projects/eternal-one.html">Eternal One</a>
+            <br />
+            A gamified study timer that turns focused study hours into points, ranks, and measurable
+            progress.
+          </p>
+          <p>
+            <a href="projects/budget-tracker.html">Budget Tracker</a>
+            <br />
+            A personal finance tracker designed to help university students manage and understand
+            their expenses.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Writing &amp; Notes</h2>
+        <ul>
+          <li>
+            <a href="Writings/Readings/readings.html">Readings</a>
+            Ideas and notes from things I read.
+          </li>
+          <li>
+            <a href="Writings/Experiences/experiences.html">Experiences</a>
+            Things I've experienced and learned.
+          </li>
+          <li>
+            <a href="Writings/Learning/learning.html">Learning</a>
+            Technical concepts and things I'm figuring out.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>more about me :)</h2>
+        <div>
+          <p>
+            i enjoy building things that solve real-world problems. i believe good software doesn't
+            have to be complicated; it just needs to be useful, intuitive, and simple enough for
+            people to use.
+          </p>
+          <p>
+            on the technical side, i love engineering and exploring how things work under the hood.
+            i'm still pretty new to a lot of it, and there's so much more to learn. honestly, it's
+            crazy how much there is to explore, and i love it!
+          </p>
+          <p>
+            i enjoy solving DSA problems on
+            <a href="https://leetcode.com/u/SadiqueRehman/">leetcode</a>
+            , understanding patterns, and getting better at problem-solving. hoping to make my way
+            to codeforces soon!
+          </p>
+          <p>
+            outside of coding, i'm into valorant and esports. i guess the competitive spirit never
+            really leaves me.
+          </p>
+          <p>and yeah, DSA is THE MOST addictive thing to me right now :)</p>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

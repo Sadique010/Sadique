@@ -1,115 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sadique</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadique</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #fff; color: #333; font: 16px/1.6 Lato, Helvetica, Arial, sans-serif; }
+main { max-width: 800px; margin: auto; padding: 40px 20px; }
+a { color: #0366d6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { margin-bottom: 30px; display: flex; justify-content: center; align-items: center; gap: 36px; }
+header img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
+h1 { margin: 0; font-size: 36px; }
+header p { margin: 8px 0; font-size: 18px; font-weight: 300; }
+header nav a { margin-right: 14px; }
+section { display: grid; grid-template-columns: 160px 1fr; gap: 30px; border-top: 1px solid #ddd; padding: 30px 0; }
+h2 { margin: 0; font-size: 16px; font-weight: 400; color: #888; text-align: right; }
+section p, section ul { margin: 0 0 14px; }
+ul { padding-left: 18px; }
+li { margin-bottom: 8px; }
+@media (max-width: 640px) {
+  header { flex-direction: column; text-align: center; }
+  section { grid-template-columns: 1fr; gap: 10px; }
+  h2 { text-align: left; }
+}
+</style>
 </head>
-<body style = "padding: 1px 150px;background-color: #f5f3ed;" >
-    <div style = " align-items: center;">
-        <h2 style=" margin-bottom: 12px; text-align: center;">Sadique Rehman</h2>
-        <line style="max-width: 100px; padding-top: -10px;">I'm a computer science student who enjoys solving problems, building useful products, and exploring how technology works. I like turning ideas into things people can actually use.</line>
-        <hr>
-    </div>
-    <div style="display: flex; align-items: center; gap:130px;">
-        
-        <div style="margin-top: -20px;">
-        <h4 style="margin-bottom: -5px;">Currently Learning</h4>
-        <ul>
-            <li>Dsa <a href="https://takeuforward.org/profile/sadique010">(Strivers A2Z Sheet) Profile</a></li>
-            <li>Web Development : 100xDevs (JavaScript, full-stack development)</li>
-        </div>
-        
-    </div>
+<body>
+<main>
+<header>
+  <img src="me.jpg" alt="Sadique Rehman" onerror="this.remove()">
+  <div>
+    <h1>Sadique Rehman</h1>
+    <p>I'm a computer science student who enjoys solving problems, building useful products, and exploring how technology works. I like turning ideas into things people can actually use.</p>
+    <nav>
+      <a href="mailto:worksadique01@gmail.com">Mail me</a>
+      <a href="https://www.linkedin.com/in/sadique-rehman/">LinkedIn</a>
+      <a href="https://github.com/Sadique010">GitHub</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="https://leetcode.com/u/SadiqueRehman/">Leetcode</a>
+    </nav>
+  </div>
+</header>
 
-    <div>
-        <h4 style="margin-top: 0px; margin-bottom: 0px;">Projects</h4>
-        <ol style="margin-top: -10;">
-            <li>
-                <a href="projects/tree-monitoring.html">Tree Plantation Monitoring</a><br>
-                <line>An AI-based project exploring computer vision to detect and monitor trees in plantation areas.</line>
-            </li>
-            <li>
-                <a href="projects/brick.html">Brick</a><br>
-                <line>A productivity ecosystem built to help students manage tasks, take notes, and build consistent habits.</line>
-            </li>
-            <li>
-                <a href="projects/eternal-one.html">Eternal One</a><br>
-                <line>A gamified study timer that turns focused study hours into points, ranks, and measurable progress.</line>
-            </li>
-            <li>
-                <a href="projects/budget-tracker.html">Budget Tracker</a><br>
-                <line>A personal finance tracker designed to help university students manage and understand their expenses.</line>
-            </li>
-            
-        </ol>
-    </div>
-    <div>
-        <h4 style="margin-bottom:15px;">Writing & Notes</h4>
-        <ul >
-            <li><a href="Writings/Readings/readings.html">Readings</a> Ideas and notes from things I read.</li> 
-            <li><a href="Writings/Experiences/experiences.html">Experiences</a> Things I've experienced and learned.</li> 
-            <li><a href="Writings/Learning/learning.html">Learning</a> Technical concepts and things I'm figuring out.</li>
-        </ul>
-    </div>
+<section>
+  <h2>Currently Learning</h2>
+  <ul>
+    <li>DSA <a href="https://takeuforward.org/profile/sadique010">(Striver's A2Z Sheet) Profile</a></li>
+    <li>Web Development : 100xDevs (JavaScript, full-stack development)</li>
+  </ul>
+</section>
 
-    <hr>
+<section>
+  <h2>Projects</h2>
+  <div>
+    <p><a href="projects/tree-monitoring.html">Tree Plantation Monitoring</a><br>An AI-based project exploring computer vision to detect and monitor trees in plantation areas.</p>
+    <p><a href="projects/brick.html">Brick</a><br>A productivity ecosystem built to help students manage tasks, take notes, and build consistent habits.</p>
+    <p><a href="projects/eternal-one.html">Eternal One</a><br>A gamified study timer that turns focused study hours into points, ranks, and measurable progress.</p>
+    <p><a href="projects/budget-tracker.html">Budget Tracker</a><br>A personal finance tracker designed to help university students manage and understand their expenses.</p>
+  </div>
+</section>
 
-<div>
-    <h4 style="margin-bottom: -5px;">more about me :)</h4>
+<section>
+  <h2>Writing &amp; Notes</h2>
+  <ul>
+    <li><a href="Writings/Readings/readings.html">Readings</a> Ideas and notes from things I read.</li>
+    <li><a href="Writings/Experiences/experiences.html">Experiences</a> Things I've experienced and learned.</li>
+    <li><a href="Writings/Learning/learning.html">Learning</a> Technical concepts and things I'm figuring out.</li>
+  </ul>
+</section>
 
-    <p>
-        i enjoy building things that solve real-world problems. 
-        i believe good software doesn't have to be complicated; 
-        it just needs to be useful, intuitive, and simple enough for people to use.
-
-        <br><br>
-
-        on the technical side, i love engineering and exploring how things 
-        work under the hood. i'm still pretty new to a lot of it, 
-        and there's so much more to learn. honestly, it's crazy how much 
-        there is to explore, and i love it!
-
-        <br><br>
-
-        i enjoy solving DSA problems on 
-        <a href="https://leetcode.com/u/SadiqueRehman/">leetcode</a>, 
-        understanding patterns, and getting better at problem-solving. 
-        hoping to make my way to codeforces soon!
-
-        <br><br>
-
-        outside of coding, i'm into valorant and esports. 
-        i guess the competitive spirit never really leaves me. 
-        computer science keeps me curious, always making me wonder 
-        what else is possible and how i can contribute to it.
-
-        <br><br>
-
-        i'm just enjoying the process of learning, building, 
-        experimenting, and figuring things out along the way. 
-        there's a lot ahead, and i'm looking forward to learning more, 
-        building more, meeting like-minded people, and having a great time doing it.
-
-        <br><br>
-
-        and yeah, DSA is THE MOST addictive thing to me right now :)
-    </p>
-</div>
-
-
-    <div style="margin-bottom: 35px;">
-        <h4 style="margin-bottom: 13px;">find me here!</h4> 
-        <a href="mailto:worksadique01@gmail.com">Mail me</a><br>
-        <a href="https://www.linkedin.com/in/sadique-rehman/">Linkedin</a><br>
-        <a href="https://github.com/Sadique010">GitHub</a><br> 
-        <a href="https://leetcode.com/u/SadiqueRehman/">Leetcode</a>
-    </div>
-    <marquee scrollamount="4" behavior="scroll" direction="left">
-    not vibe coded :) lol
-</marquee>
+<section>
+  <h2>more about me :)</h2>
+  <div>
+    <p>i enjoy building things that solve real-world problems. i believe good software doesn't have to be complicated; it just needs to be useful, intuitive, and simple enough for people to use.</p>
+    <p>on the technical side, i love engineering and exploring how things work under the hood. i'm still pretty new to a lot of it, and there's so much more to learn. honestly, it's crazy how much there is to explore, and i love it!</p>
+    <p>i enjoy solving DSA problems on <a href="https://leetcode.com/u/SadiqueRehman/">leetcode</a>, understanding patterns, and getting better at problem-solving. hoping to make my way to codeforces soon!</p>
+    <p>outside of coding, i'm into valorant and esports. i guess the competitive spirit never really leaves me. computer science keeps me curious, always making me wonder what else is possible and how i can contribute to it.</p>
+    <p>i'm just enjoying the process of learning, building, experimenting, and figuring things out along the way. there's a lot ahead, and i'm looking forward to learning more, building more, meeting like-minded people, and having a great time doing it.</p>
+    <p>and yeah, DSA is THE MOST addictive thing to me right now :)</p>
+  </div>
+</section>
+</main>
 </body>
 </html>

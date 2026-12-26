@@ -4,32 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanaraksha</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #fff; color: #222; font: 17px/1.7 Lato, Helvetica, Arial, sans-serif; }
+main { max-width: 700px; margin: auto; padding: 40px 20px; }
+a { color: #337ab7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h2 { font-size: 30px; margin-bottom: 8px; }
+h4 { font-size: 20px; margin: 32px 0 8px; }
+h5 { font-size: 17px; margin: 20px 0 4px; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 24px 0; }
+</style>
 </head>
-<body style="padding: 30px 60px;">
-
+<body>
+<main>
 <p><a href="../index.html">← Back to Home</a></p>
-
 <h2>Vanaraksha</h2>
 <p><strong>AI-Driven Plantation Monitoring and Theft Alert Platform</strong><br>Internship project</p>
 <p>Planting a tree is easy to record. Knowing whether it is still standing a year later is much harder. Vanaraksha explores how computer vision and geospatial data can track plantations tree by tree, using satellite and drone imagery to spot canopy loss and missing trees.</p>
-
 <hr>
-
 <h4>The Problem</h4>
 <p>Plantation drives are usually documented on the day of planting. An institution may know how many saplings went into the ground, but not where each one is or how it has fared since.</p>
 <p>Checking large areas by hand takes considerable time and effort. Vanaraksha aims to replace guesswork with a GPS-based record of every tree and a comparison of imagery from one monitoring cycle to the next.</p>
-
 <h4>How It Is Designed</h4>
 <p>The platform has two independent systems that communicate through a shared geospatial database.</p>
 <h5>Plantation Management System</h5>
 <p>Institutions register plantation areas, organise them into plots, keep a record for each tree with its GPS coordinates, and view the data on interactive maps.</p>
 <h5>AI Monitoring System</h5>
 <p>Satellite or drone imagery is analysed to detect tree crowns. The detections are compared with existing records to identify missing trees, shrinking canopies and other changes.</p>
-
 <h4>Computer Vision Approach</h4>
 <p>The project explores YOLOv11-seg, an instance segmentation model. Ordinary object detection draws a box around each tree. Segmentation traces the outline of each crown, so canopy area can be measured and compared over time.</p>
 <p>The proposed training approach is transfer learning: start from COCO-pretrained weights and fine-tune on OAM-TCD, a dataset of tree crowns.</p>
-
 <h4>Monitoring Pipeline</h4>
 <ol>
 <li><strong>Acquire:</strong> Obtain satellite or drone imagery with geographic metadata.</li>
@@ -39,7 +44,6 @@
 <li><strong>Georeference:</strong> Convert image positions into geographic coordinates.</li>
 <li><strong>Compare:</strong> Check new detections against existing tree records and canopy measurements.</li>
 </ol>
-
 <h4>Change Detection</h4>
 <p>Each new detection is matched to the nearest recorded tree. Simple rules then assign a status, which keeps every result easy to explain.</p>
 <ul>
@@ -48,10 +52,8 @@
 <li><strong>Missing:</strong> A registered tree is not detected across consecutive cycles.</li>
 <li><strong>Needs Review:</strong> A low-confidence detection needs to be verified.</li>
 </ul>
-
 <h4>Data Architecture</h4>
 <p>PostgreSQL with PostGIS stores plantation plots, tree locations, imagery records, monitoring baselines and alerts. The application and the AI pipeline share this database but operate independently.</p>
-
 <h4>Location Privacy and Security</h4>
 <p>A precise map of valuable trees could help the wrong people, so access to locations is restricted.</p>
 <ul>
@@ -59,7 +61,6 @@
 <li>Public views show offset coordinates.</li>
 <li>Access to exact locations is recorded in audit logs.</li>
 </ul>
-
 <h4>Open Challenges</h4>
 <ul>
 <li>Detecting young saplings requires sufficiently detailed imagery.</li>
@@ -67,10 +68,8 @@
 <li>Closely planted trees are harder to match to the correct record.</li>
 <li>A missing tree does not by itself prove theft, so alerts need verification.</li>
 </ul>
-
 <h4>Technologies</h4>
 <p>Python, YOLOv11-seg, OpenCV, OAM-TCD, Google Colab, FastAPI, Leaflet, PostgreSQL and PostGIS, Firebase JWT, Supabase</p>
-
 <h4>Future Scope</h4>
 <ul>
 <li>Use weather data to assess drought risk.</li>
@@ -78,9 +77,8 @@
 <li>Predict risks from historical tree data.</li>
 <li>Scale to larger plantation programmes.</li>
 </ul>
-
 <hr>
 <p>The goal is to turn a one-day plantation drive into an environmental asset that can be monitored and measured over time.</p>
-
+</main>
 </body>
 </html>
